@@ -4,12 +4,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_AUTH_DOMAIN',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_STORAGE_BUCKET',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: "AIzaSyDj3abLAFOUKtuHFfS8jMQkfAjIdQ0XrZ8",
+  authDomain: "magicpay-app-c5f75.firebaseapp.com",
+  projectId: "magicpay-app-c5f75",
+  storageBucket: "magicpay-app-c5f75.firebasestorage.app",
+  messagingSenderId: "1015273621254",
+  appId: "1:1015273621254:web:13a49110c9ddd855030087",
+  measurementId: "G-1X5P865K03",
 };
 
 const app = initializeApp(firebaseConfig);
