@@ -268,10 +268,12 @@ export default function App() {
     );
     const unsub = onSnapshot(
       q,
-      (snap) => 
-      const msgs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
-      setSupportMessages(msgs);
-    },
+      (snap) => {
+          const msgs = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+          setSupportMessages(msgs);
+        },
     () => {}
     );
     return () => unsub();
