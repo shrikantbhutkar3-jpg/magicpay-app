@@ -166,7 +166,7 @@ export default function App() {
 
   // Config listener
   useEffect(() => {
-    const cfgRef = doc(db, 'config', 'main');
+    const cfgRef = doc(db, 'magicpay_config', 'main');
     const unsub = onSnapshot(
       cfgRef,
       (snap) => {
@@ -264,15 +264,15 @@ export default function App() {
     if (!user) return;
     const q = query(
       collection(db, 'supportMessages'),
-      where('uid', '==', user.uid),
-      orderBy('createdAt', 'asc')
+      where('uid', '==', user.uid)
     );
     const unsub = onSnapshot(
       q,
-      (snap) => {
-        setSupportMessages(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
-      },
-      () => {}
+      (snap) => 
+      const msgs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+      setSupportMessages(msgs);
+    },
+    () => {}
     );
     return () => unsub();
   }, [user]);
