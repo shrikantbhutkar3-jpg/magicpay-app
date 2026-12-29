@@ -292,12 +292,20 @@ export default function App() {
     if (!user || profile?.role !== 'admin') return;
     const depQ = query(collection(db, 'deposits'), orderBy('createdAt', 'desc'));
     const witQ = query(collection(db, 'withdrawals'), orderBy('createdAt', 'desc'));
-    const unsubDep = onSnapshot(depQ, (snap) =>
-      setAdminDeposits(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
-    );
-    setAdminWithdrawals(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
-      
-    );
+    const unsubDep = onSnapshot(
+        depQ,
+        (snap) => {
+          setAdminDeposits(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+        },
+        () => {}
+      );
+      const unsubWit = onSnapshot(
+        witQ,
+        (snap) => {
+          setAdminWithdrawals(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+        },
+        () => {}
+      );
     return () => {
       unsubDep();
       unsubWit();
