@@ -176,8 +176,10 @@ export default function App() {
             tickerText:
               data.tickerText ||
               'Welcome to MagicPay — Instant settlements, verified channels, and 24/7 support.',
-            qrDeposit: data.qrDeposit || data.qrImageBase64 || data.qrUrl || '',
-qrOrders: data.qrOrders || data.qrImageBase64 || data.qrUrl || '',
+            qrDeposit: data.qrDeposit || '',
+          qrOrders: data.qrOrders || '',
+          
+
         
             telegramLink: data.telegramLink || 'https://t.me/',
             telegramGiftLink: data.telegramGiftLink || 'https://t.me/',
@@ -272,8 +274,13 @@ qrOrders: data.qrOrders || data.qrImageBase64 || data.qrUrl || '',
       (snap) => {
           const msgs = snap.docs
             .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+            .sort((a, b) => {
+              const ta = a.createdAt?.seconds ? a.createdAt.seconds * 1000 : (Number(a.createdAt) || 0);
+              const tb = b.createdAt?.seconds ? b.createdAt.seconds * 1000 : (Number(b.createdAt) || 0);
+              return ta - tb;
+            });
           setSupportMessages(msgs);
+      }
         },
     () => {}
     );
@@ -289,7 +296,7 @@ qrOrders: data.qrOrders || data.qrImageBase64 || data.qrUrl || '',
       setAdminDeposits(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
     );
     const unsubWit = onSnapshot(witQ, (snap) =>
-      setAdminWithdrawals(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+      () => supportMessages.filter((m) => (m.channel || 'admin') === supportChannel),
     );
     return () => {
       unsubDep();
