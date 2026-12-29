@@ -166,7 +166,7 @@ export default function App() {
 
   // Config listener
   useEffect(() => {
-    const cfgRef = doc(db, 'magicpay_config', 'main');
+    const cfgRef = doc(db, 'config', 'main');
     const unsub = onSnapshot(
       cfgRef,
       (snap) => {
@@ -176,8 +176,9 @@ export default function App() {
             tickerText:
               data.tickerText ||
               'Welcome to MagicPay — Instant settlements, verified channels, and 24/7 support.',
-            qrDeposit: data.qrDeposit || '',
-            qrOrders: data.qrOrders || '',
+            qrDeposit: data.qrDeposit || data.qrImageBase64 || data.qrUrl || '',
+qrOrders: data.qrOrders || data.qrImageBase64 || data.qrUrl || '',
+        
             telegramLink: data.telegramLink || 'https://t.me/',
             telegramGiftLink: data.telegramGiftLink || 'https://t.me/',
           };
