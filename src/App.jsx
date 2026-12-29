@@ -295,8 +295,8 @@ export default function App() {
     const unsubDep = onSnapshot(depQ, (snap) =>
       setAdminDeposits(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
     );
-    const unsubWit = onSnapshot(witQ, (snap) =>
-      () => supportMessages.filter((m) => (m.channel || 'admin') === supportChannel),
+    setAdminWithdrawals(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      
     );
     return () => {
       unsubDep();
@@ -305,7 +305,7 @@ export default function App() {
   }, [user, profile?.role]);
 
   const filteredSupportMessages = useMemo(
-    () => supportMessages.filter((m) => m.channel === supportChannel),
+    () => supportMessages.filter((m) => (m.channel || 'admin') === supportChannel),
     [supportMessages, supportChannel]
   );
 
