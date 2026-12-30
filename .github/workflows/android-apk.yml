@@ -32,6 +32,22 @@ jobs:
           npx cap init "MagicPay" "com.magicpay.app" --web-dir=dist
           npx cap add android
           npx cap sync android
+          - name: Apply MagicPay app icon
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            case "$d" in
+              mipmap-mdpi) s=48 ;;
+              mipmap-hdpi) s=72 ;;
+              mipmap-xhdpi) s=96 ;;
+              mipmap-xxhdpi) s=144 ;;
+              mipmap-xxxhdpi) s=192 ;;
+            esac
+            mkdir -p "android/app/src/main/res/$d"
+            magick public/logo.png -resize "${s}x${s}!" "android/app/src/main/res/$d/ic_launcher.png"
+            cp "android/app/src/main/res/$d/ic_launcher.png" "android/app/src/main/res/$d/ic_launcher_round.png"
+            cp "android/app/src/main/res/$d/ic_launcher.png" "android/app/src/main/res/$d/ic_launcher_foreground.png"
+          done
 
       - name: Build Debug APK
         run: |
