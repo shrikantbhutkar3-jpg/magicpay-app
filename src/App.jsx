@@ -1229,7 +1229,7 @@ useEffect(() => {
               <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
                 <h3 className="text-sm font-bold text-royal">Commission Plans</h3>
                 <div className="space-y-2.5">
-                  {COMMISSION_PLANS.map((plan) => (
+                  {commissionPlans.map((plan) => (
                     <button
                       type="button"
                       key={plan.id}
