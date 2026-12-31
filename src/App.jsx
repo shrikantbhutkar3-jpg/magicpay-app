@@ -65,9 +65,9 @@ const ORDER_TIERS = [
 ];
 
 const COMMISSION_PLANS = [
-  { id: 'gaming', name: 'Gaming Fund', rate: '4.8%', desc: 'Standard settlement cycle' },
-  { id: 'stock', name: 'Stock Fund', rate: '7.8%', desc: 'Enhanced daily allocation' },
-  { id: 'mix', name: 'Mix Fund', rate: '13.1%', desc: 'Balanced high-yield pool' },
+  { id: 'gaming', name: 'Gaming Fund', rate: '7.7%', desc: 'Standard settlement cycle' },
+  { id: 'stock', name: 'Stock Fund', rate: '16.8%', desc: 'Enhanced daily allocation' },
+  { id: 'mix', name: 'Mix Fund', rate: '22.5%', desc: 'Balanced high-yield pool' },
 ];
 
 export default function App() {
@@ -140,7 +140,7 @@ export default function App() {
   // Commission state
   const [selectedCommission, setSelectedCommission] = useState(COMMISSION_PLANS[0]);
   const [commissionSending, setCommissionSending] = useState(false);
-
+const [commissionPlans, setCommissionPlans] = useState(COMMISSION_PLANS);
   // Support Hub state
   const [supportChannel, setSupportChannel] = useState('admin'); // admin | team
   const [supportMessage, setSupportMessage] = useState('');
@@ -192,7 +192,30 @@ export default function App() {
     );
     return () => unsub();
   }, []);
-
+// Commission plans live listener (commissionPlans/Main)
+useEffect(() => {
+  const planRef = doc(db, 'commissionPlans', 'Main');
+  const unsub = onSnapshot(planRef, (snap) => {
+    if (snap.exists()) {
+      const d = snap.data();
+      setCommissionPlans((prev) =>
+        prev.map((plan) => {
+          if (plan.id === 'gaming' && d.gamingFund != null) {
+            return { ...plan, rate: Number(d.gamingFund) };
+          }
+          if (plan.id === 'stock' && d.stockFund != null) {
+            return { ...plan, rate: Number(d.stockFund) };
+          }
+          if (plan.id === 'mix' && d.mixFund != null) {
+            return { ...plan, rate: Number(d.mixFund) };
+          }
+          return plan;
+        })
+      );
+    }
+  });
+  return () => unsub();
+}, []);
   // Auth listener
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (currentUser) => {
@@ -209,6 +232,7 @@ export default function App() {
             todayEarning: 0,
             totalCredit: 0,
             totalDebit: 0,
+            depositBalance: 0,
             createdAt: serverTimestamp(),
           };
           await setDoc(userRef, initialProfile);
