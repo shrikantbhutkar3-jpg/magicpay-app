@@ -726,7 +726,12 @@ useEffect(() => {
                 Today&apos;s Earning: ₹{Number(profile?.todayEarning || 0).toLocaleString('en-IN')}
               </p>
             </div>
-
+<div className="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+  <p className="text-xs text-slate-500 font-medium">Your Deposit</p>
+  <p className="text-xl font-bold text-amber-600 mt-1">
+    ₹{(Number(profile?.depositBalance || 0)).toLocaleString('en-IN')}
+  </p>
+</div>
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
                 <p className="text-xs text-slate-500 font-medium">Total Credit</p>
