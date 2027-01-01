@@ -1071,10 +1071,10 @@ useEffect(() => {
   <p className="text-xs font-semibold text-slate-700">Pay via UPI App</p>
   <div className="grid grid-cols-2 gap-2">
     {[
-      { name: 'PhonePe', logo: '/IMG-20270101-WA0000.jpg' },
+     { name: 'PhonePe', logo: '/IMG-20270101-WA0000.jpg' },
       { name: 'Google Pay', logo: '/IMG-20270101-WA0001.jpg' },
       { name: 'Paytm', logo: '/IMG-20270101-WA0002.jpg' },
-      { name: 'Navi', logo: '/IMG-20270101-WA0003.jpg' },
+      { name: 'Navi', logo: '/IMG-20270101-WA0003.jpg' }, 
     ].map((app) => (
       <a
         key={app.name}
@@ -1270,10 +1270,11 @@ useEffect(() => {
   <p className="text-xs font-semibold text-slate-700">Pay via UPI App</p>
   <div className="grid grid-cols-2 gap-2">
     {[
+    
       { name: 'PhonePe', logo: '/IMG-20270101-WA0000.jpg' },
       { name: 'Google Pay', logo: '/IMG-20270101-WA0001.jpg' },
       { name: 'Paytm', logo: '/IMG-20270101-WA0002.jpg' },
-      { name: 'Navi', logo: '/IMG-20270101-WA0003.jpg' },
+      { name: 'Navi', logo: '/IMG-20270101-WA0003.jpg' },            
     ].map((app) => (
       <a
         key={app.name}
