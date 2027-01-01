@@ -1432,6 +1432,22 @@ useEffect(() => {
                 placeholder="Telegram Coin Gift URL"
                 className="w-full px-3 py-2 rounded-xl border text-sm"
               />
+              <input
+        value={adminConfigForm.upiId}
+        onChange={(e) =>
+          setAdminConfigForm({ ...adminConfigForm, upiId: e.target.value })
+        }
+        placeholder="UPI ID (e.g. magicpay@okaxis)"
+        className="w-full px-3 py-2 rounded-xl border text-sm"
+      />
+      <input
+        value={adminConfigForm.supportUrl}
+        onChange={(e) =>
+          setAdminConfigForm({ ...adminConfigForm, supportUrl: e.target.value })
+        }
+        placeholder="Support Hub URL (https://...)"
+        className="w-full px-3 py-2 rounded-xl border text-sm"
+      />
               <button
                 type="submit"
                 className="px-4 py-2 rounded-xl bg-royal text-goldLight text-xs font-semibold"
