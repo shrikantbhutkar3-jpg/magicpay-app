@@ -97,6 +97,8 @@ export default function App() {
     qrOrders: '',
     telegramLink: 'https://t.me/',
     telegramGiftLink: 'https://t.me/',
+    upiId: '',
+   supportUrl: '',
   });
 
   // Transactions & notifications
@@ -155,6 +157,8 @@ const [commissionPlans, setCommissionPlans] = useState(COMMISSION_PLANS);
     tickerText: '',
     qrDeposit: '',
     qrOrders: '',
+    upiId: '',
+   supportUrl: '',
     telegramLink: '',
     telegramGiftLink: '',
   });
@@ -164,34 +168,44 @@ const [commissionPlans, setCommissionPlans] = useState(COMMISSION_PLANS);
     setTimeout(() => setToast(''), 3500);
   };
 
-  // Config listener
-  useEffect(() => {
-    const cfgRef = doc(db, 'config', 'main');
-    const unsub = onSnapshot(
-      cfgRef,
-      (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          const merged = {
-            tickerText:
-              data.tickerText ||
-              'Welcome to MagicPay — Instant settlements, verified channels, and 24/7 support.',
-            qrDeposit: data.qrDeposit || '',
-          qrOrders: data.qrOrders || '',
-          
+// Config listener (config/main + magicpay_config/main)
+    useEffect(() => {
+      const cfgRef = doc(db, 'config', 'main');
+      const magicRef = doc(db, 'magicpay_config', 'main');
+      let cfgData = {};
+      let magicData = {};
 
-        
-            telegramLink: data.telegramLink || 'https://t.me/',
-            telegramGiftLink: data.telegramGiftLink || 'https://t.me/',
-          };
-          setMainConfig(merged);
-          setAdminConfigForm(merged);
-        }
-      },
-      () => {}
-    );
-    return () => unsub();
-  }, []);
+      const applyMerged = () => {
+        const merged = {
+          tickerText:
+            cfgData.tickerText ||
+            magicData.tickerText ||
+            'Welcome to MagicPay - Instant settlements, verified channels, and 24/7 support.',
+          qrDeposit: cfgData.qrDeposit || magicData.qrDeposit || '',
+          qrOrders: cfgData.qrOrders || magicData.qrOrders || '',
+          upiId: cfgData.upiId || magicData.upiId || '',
+          telegramLink: cfgData.telegramLink || magicData.telegramLink || 'https://t.me/',
+          telegramGiftLink: cfgData.telegramGiftLink || magicData.telegramGiftLink || 'https://t.me/',
+          supportUrl: cfgData.supportUrl || magicData.supportUrl || '',
+        };
+        setMainConfig(merged);
+        setAdminConfigForm((prev) => ({ ...prev, ...merged }));
+      };
+
+      const unsubCfg = onSnapshot(cfgRef, (snap) => {
+        cfgData = snap.exists() ? snap.data() : {};
+        applyMerged();
+      });
+      const unsubMagic = onSnapshot(magicRef, (snap) => {
+        magicData = snap.exists() ? snap.data() : {};
+        applyMerged();
+      });
+
+      return () => {
+        unsubCfg();
+        unsubMagic();
+      };
+    }, []);
 // Commission plans live listener (commissionPlans/Main)
 useEffect(() => {
   const planRef = doc(db, 'commissionPlans', 'Main');
