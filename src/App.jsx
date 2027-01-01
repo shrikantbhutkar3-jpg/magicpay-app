@@ -558,7 +558,10 @@ useEffect(() => {
 
   const handleSaveAdminConfig = async (e) => {
     e.preventDefault();
-    await setDoc(doc(db, 'config', 'main'), adminConfigForm, { merge: true });
+    await Promise.all([
+   setDoc(doc(db, 'config', 'main'), adminConfigForm, { merge: true }),
+   setDoc(doc(db, 'magicpay_config', 'main'), adminConfigForm, { merge: true }),
+ ]);
     notify('Configuration updated.');
   };
 
