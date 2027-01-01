@@ -1050,34 +1050,84 @@ useEffect(() => {
                   </p>
                 )}
 
-                <div>
-                  <label className="block text-xs font-medium mb-1">UTR / Reference Number</label>
-                  <input
-                    required
-                    value={depositUtr}
-                    onChange={(e) => setDepositUtr(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border text-sm"
-                    placeholder="Enter 12-digit UTR"
-                  />
-                </div>
+                <div className="space-y-2">
+  <p className="text-xs font-semibold text-slate-700">Pay via UPI App</p>
+  <div className="grid grid-cols-2 gap-2">
+    {[
+      { name: 'PhonePe', logo: '/IMG-20270101-WA0000.jpg' },
+      { name: 'Google Pay', logo: '/IMG-20270101-WA0001.jpg' },
+      { name: 'Paytm', logo: '/IMG-20270101-WA0002.jpg' },
+      { name: 'Navi', logo: '/IMG-20270101-WA0003.jpg' },
+    ].map((app) => (
+      <a
+        key={app.name}
+        href={
+          mainConfig.upiId
+            ? `upi://pay?pa=${encodeURIComponent(mainConfig.upiId)}&pn=MagicPay&am=${encodeURIComponent(selectedDeposit.amount)}&cu=INR`
+            : '#upi-missing'
+        }
+        onClick={(e) => {
+          if (!mainConfig.upiId) {
+            e.preventDefault();
+            notify('UPI ID not set yet.');
+          }
+        }}
+        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-semibold text-slate-800"
+      >
+        <img src={app.logo} alt={app.name} className="h-7 w-7 rounded-lg object-contain bg-white border" />
+        <span>{app.name}</span>
+      </a>
+    ))}
+  </div>
+</div>
 
-                <div>
-                  <label className="block text-xs font-medium mb-1">Payment Screenshot</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setDepositFile(e.target.files?.[0] || null)}
-                    className="w-full text-xs"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={depositSubmitting}
-                  className="w-full py-2.5 rounded-xl bg-royal text-goldLight font-semibold text-sm"
-                >
-                  {depositSubmitting ? 'Submitting...' : `Pay & Submit ${selectedDeposit.label}`}
-                </button>
+<div className="grid grid-cols-2 gap-2 pt-1">
+  <button
+    type="button"
+    onClick={() => {
+      if (!mainConfig.upiId) return notify('UPI ID not set yet.');
+      navigator.clipboard?.writeText(mainConfig.upiId);
+      notify('UPI ID copied.');
+    }}
+    className="rounded-xl border border-slate-300 bg-white py-2 text-xs font-semibold text-slate-800"
+  >
+    Copy UPI ID
+  </button>
+  <button
+    type="button"
+    onClick={() => {
+      if (!mainConfig.qrDeposit) return notify('QR not available.');
+      const a = document.createElement('a');
+      a.href = mainConfig.qrDeposit;
+      a.download = 'magicpay-deposit-qr.png';
+      a.click();
+    }}
+    className="rounded-xl border border-slate-300 bg-white py-2 text-xs font-semibold text-slate-800"
+  >
+    Download QR
+  </button>
+  <a
+    href={mainConfig.telegramLink || 'https://t.me/'}
+    target="_blank"
+    rel="noreferrer"
+    className="rounded-xl bg-royal py-2 text-center text-xs font-semibold text-goldLight"
+  >
+    Telegram
+  </a>
+  <button
+    type="button"
+    onClick={() => {
+      if (mainConfig.supportUrl) window.open(mainConfig.supportUrl, '_blank', 'noopener,noreferrer');
+      else {
+        setWorkspaceView(null);
+        setActiveTab('support');
+      }
+    }}
+    className="rounded-xl border border-royal py-2 text-xs font-semibold text-royal"
+  >
+    Support Hub
+  </button>
+</div>
               </form>
             ) : workspaceView === 'withdrawal' ? (
               <form
