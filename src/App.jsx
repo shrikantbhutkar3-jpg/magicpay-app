@@ -1250,16 +1250,10 @@ useEffect(() => {
               </form>
             
             {lastWithdrawal && (
-        <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-          <p className="font-semibold">
-            Status: Pending (₹{Number(lastWithdrawal.amount).toLocaleString('en-IN')})
-          </p>
-          <p className="mt-1">
-            {lastWithdrawal.message || 'Your withdrawal is pending. Payment will be credited within 24 to 48 hours.'}
-          </p>
-        </div>
-          </div>
-      )
+       <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+         Status: Pending (24-48 hours)
+       </div>
+     )}
             ) : workspaceView === 'order' ? (
               <form
                 onSubmit={handleSubmitOrder}
