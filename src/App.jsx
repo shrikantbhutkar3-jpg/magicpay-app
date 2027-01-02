@@ -1259,7 +1259,7 @@ useEffect(() => {
           </p>
         </div>
           </div>
-      
+      )
             ) : workspaceView === 'order' ? (
               <form
                 onSubmit={handleSubmitOrder}
