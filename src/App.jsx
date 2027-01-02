@@ -1250,12 +1250,10 @@ useEffect(() => {
               </form>
             
             {lastWithdrawal && (
-       <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-         Status: Pending (24-48 hours)
-       </div>
-       </div>
-     )
-            ) : workspaceView === 'order' ? (
+        <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">Status: Pending (24-48 hours)</div>
+      )}
+    </div>
+  ) : workspaceView === 'order' ? (
               <form
                 onSubmit={handleSubmitOrder}
                 className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4"
