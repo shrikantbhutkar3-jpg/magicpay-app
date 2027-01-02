@@ -1174,6 +1174,7 @@ useEffect(() => {
 </div>
               </form>
             ) : workspaceView === 'withdrawal' ? (
+            <div className="space-y-3">
               <form
                 onSubmit={handleSubmitWithdrawal}
                 className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3"
@@ -1247,7 +1248,7 @@ useEffect(() => {
                   {withdrawalSubmitting ? 'Saving...' : 'Save & Request Withdrawal'}
                 </button>
               </form>
-            <>
+            
             {lastWithdrawal && (
         <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
           <p className="font-semibold">
@@ -1257,7 +1258,7 @@ useEffect(() => {
             {lastWithdrawal.message || 'Your withdrawal is pending. Payment will be credited within 24 to 48 hours.'}
           </p>
         </div>
-        </>     
+          </div>
       )}
             ) : workspaceView === 'order' ? (
               <form
