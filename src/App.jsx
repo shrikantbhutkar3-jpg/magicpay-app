@@ -1253,7 +1253,8 @@ useEffect(() => {
        <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
          Status: Pending (24-48 hours)
        </div>
-     )}
+       </div>
+     )
             ) : workspaceView === 'order' ? (
               <form
                 onSubmit={handleSubmitOrder}
