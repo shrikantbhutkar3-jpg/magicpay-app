@@ -181,8 +181,8 @@ const [commissionPlans, setCommissionPlans] = useState(COMMISSION_PLANS);
             cfgData.tickerText ||
             magicData.tickerText ||
             'Welcome to MagicPay - Instant settlements, verified channels, and 24/7 support.',
-          qrDeposit: cfgData.qrDeposit || magicData.qrDeposit || '',
-          qrOrders: cfgData.qrOrders || magicData.qrOrders || '',
+          qrDeposit: cfgData.qrDeposit || magicData.qrDeposit || cfgData.qrUrl || magicData.qrUrl || cfgData.qrImageBase64 || magicData.qrImageBase64 || '',
+qrOrders: cfgData.qrOrders || magicData.qrOrders || cfgData.qrUrl || magicData.qrUrl || cfgData.qrImageBase64 || magicData.qrImageBase64 || '',
           upiId: cfgData.upiId || magicData.upiId || '',
           telegramLink: cfgData.telegramLink || magicData.telegramLink || 'https://t.me/',
           telegramGiftLink: cfgData.telegramGiftLink || magicData.telegramGiftLink || 'https://t.me/',
