@@ -794,6 +794,11 @@ useEffect(() => {
                       <div>
                         <p className="font-semibold text-slate-800">{tx.title || 'Account Update'}</p>
                         <p className="text-slate-500">{tx.status || 'Completed'}</p>
+                        {tx.status === 'pending' && (
+                        <p className="text-[11px] text-amber-700">
+                          {tx.note || 'Pending review. Payment will be credited within 24 to 48 hours.'}
+                        </p>
+                      )}
                       </div>
                       <span
                         className={`font-bold ${
