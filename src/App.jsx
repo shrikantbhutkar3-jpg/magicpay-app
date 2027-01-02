@@ -1080,7 +1080,7 @@ useEffect(() => {
                   <div className="p-3 rounded-xl bg-slate-50 border text-center space-y-2">
                     <p className="text-xs font-semibold text-slate-700">Pay via Admin Deposit QR</p>
                     <img
-                      src={mainConfig.qrDeposit}
+                      src={mainConfig.qrDeposit || mainConfig.qrUrl || mainConfig.qrImageBase64}
                       alt="Deposit QR"
                       className="w-40 h-40 mx-auto object-contain rounded-lg bg-white p-2 border"
                     />
@@ -1140,9 +1140,9 @@ useEffect(() => {
   <button
     type="button"
     onClick={() => {
-      if (!mainConfig.qrDeposit) return notify('QR not available.');
+      const qrDownload = mainConfig.qrDeposit || mainConfig.qrUrl || mainConfig.qrImageBase64; if (!qrDownload) return notify('QR not available.');
       const a = document.createElement('a');
-      a.href = mainConfig.qrDeposit;
+      a.href = qrDownload;
       a.download = 'magicpay-deposit-qr.png';
       a.click();
     }}
@@ -1292,7 +1292,7 @@ useEffect(() => {
                   <div className="p-3 rounded-xl bg-slate-50 border text-center space-y-2">
                     <p className="text-xs font-semibold text-slate-700">Admin Order QR</p>
                     <img
-                      src={mainConfig.qrOrders}
+                      src={mainConfig.qrOrders || mainConfig.qrUrl || mainConfig.qrImageBase64}
                       alt="Order QR"
                       className="w-40 h-40 mx-auto object-contain rounded-lg bg-white p-2 border"
                     />
