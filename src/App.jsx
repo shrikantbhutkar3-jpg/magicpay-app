@@ -132,7 +132,7 @@ export default function App() {
     amount: '',
   });
   const [withdrawalSubmitting, setWithdrawalSubmitting] = useState(false);
-
+const [lastWithdrawal, setLastWithdrawal] = useState(null);
   // Order state
   const [selectedOrder, setSelectedOrder] = useState(ORDER_TIERS[0]);
   const [orderUtr, setOrderUtr] = useState('');
@@ -448,8 +448,13 @@ useEffect(() => {
     e.preventDefault();
     if (!user) return;
     const amt = Number(withdrawalForm.amount);
-    if (!amt || amt <= 0) {
+    const availableEarnings = Number(profile?.totalEarning ?? 0);
+    if (!amt || Number.isNaN(amt) || amt <= 0) {
       notify('Enter a valid withdrawal amount.');
+      return;
+    }
+    if (amt > availableEarnings) {
+      notify(`Withdrawal amount cannot exceed available earnings (₹${availableEarnings.toLocaleString('en-IN')}).`);
       return;
     }
     setWithdrawalSubmitting(true);
@@ -469,8 +474,22 @@ useEffect(() => {
         status: 'pending',
         createdAt: serverTimestamp(),
       });
+      await addDoc(collection(db, 'transactions'), {
+        uid: user.uid,
+        title: 'Withdrawal Request',
+        amount: amt,
+        type: 'debit',
+        status: 'pending',
+        note: 'Pending review. Payment will be credited within 24 to 48 hours.',
+        createdAt: serverTimestamp(),
+      });
+      setLastWithdrawal({
+        amount: amt,
+        status: 'pending',
+        message: 'Your withdrawal is pending. Payment will be credited within 24 to 48 hours.',
+      });
       setWithdrawalForm((prev) => ({ ...prev, amount: '' }));
-      notify('Withdrawal request saved and submitted.');
+      notify('Withdrawal request submitted. Pending review (24–48 hours).');
     } catch {
       notify('Failed to submit withdrawal request.');
     } finally {
